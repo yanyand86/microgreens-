@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Understory</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#EBEFE4" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- iOS home-screen app -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Understory" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+
+  <style>
+    html, body { margin: 0; padding: 0; background: #dfe4d6; }
+    #boot { position: fixed; inset: 0; display: grid; place-items: center;
+      font-family: system-ui, sans-serif; color: #5b6553; }
+  </style>
+
+  <!-- Firebase (only needed if you fill in the config in app.jsx) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <!-- Babel transforms the JSX in the browser, so there's no build step -->
+  <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"><div id="boot">Growing…</div></div>
+
+  <!-- The app. data-type="module" keeps the esm.sh imports working. -->
+  <script type="text/babel" data-type="module" data-presets="react" src="app.jsx"></script>
+
+  <!-- Offline support -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
