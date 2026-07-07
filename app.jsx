@@ -29,10 +29,10 @@ const saveJSON = (k, v) => store.set(k, JSON.stringify(v));
 /* ================================================================== */
 
 const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",       // e.g. understory-xxxx.firebaseapp.com
-  databaseURL: "",      // e.g. https://understory-xxxx-default-rtdb.europe-west1.firebasedatabase.app
-  projectId: "",
+  apiKey: "AIzaSyCN_0GDBLemG6ZCK_xF-oyj-V37ODC3kDQ",
+  authDomain: "microgreens-ff01e.firebaseapp.com",       // e.g. understory-xxxx.firebaseapp.com
+  databaseURL: "https://microgreens-ff01e-default-rtdb.europe-west1.firebasedatabase.app",      // e.g. https://understory-xxxx-default-rtdb.europe-west1.firebasedatabase.app
+  projectId: "microgreens-ff01e",
 };
 
 const fb = (() => {
